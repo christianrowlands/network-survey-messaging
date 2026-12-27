@@ -498,6 +498,30 @@ public class JsonConversionTest {
         assertEquals("Verizon", data.getProvider());
     }
 
+    /**
+     * The satellite field is only ever sent as true, so a record without it must stay without it: absent means
+     * "not known", which is a different answer from false.
+     */
+    @Test
+    public void testNonTerrestrialCell() throws InvalidProtocolBufferException {
+        final String lteJson = "{\"data\":{\"plmn\":\"310-830\",\"nonTerrestrialNetwork\":true}}";
+        final LteRecord.Builder lte = LteRecord.newBuilder();
+        jsonParser.merge(lteJson, lte);
+        assertTrue(lte.getData().getNonTerrestrialNetwork().getValue());
+        assertTrue(jsonFormatter.print(lte).contains("\"nonTerrestrialNetwork\":true"));
+
+        final String nrJson = "{\"data\":{\"plmn\":\"310-830\",\"nonTerrestrialNetwork\":true}}";
+        final NrRecord.Builder nr = NrRecord.newBuilder();
+        jsonParser.merge(nrJson, nr);
+        assertTrue(nr.getData().getNonTerrestrialNetwork().getValue());
+        assertTrue(jsonFormatter.print(nr).contains("\"nonTerrestrialNetwork\":true"));
+
+        final LteRecord.Builder unknown = LteRecord.newBuilder();
+        jsonParser.merge("{\"data\":{\"plmn\":\"310-260\"}}", unknown);
+        assertFalse(unknown.getData().hasNonTerrestrialNetwork());
+        assertFalse(jsonFormatter.print(unknown).contains("nonTerrestrialNetwork"));
+    }
+
     @Test
     public void testWifiBeaconToJson() {
         final String expectedJson = "{\"version\":\"0.13.0\",\"messageType\":\"WifiBeaconRecord\",\"data\":{\"deviceSerialNumber\":\"1234\",\"deviceName\":\"WiFi Pixel\",\"deviceTime\":\"1996-12-19T16:39:57-08:00\",\"latitude\":51.470334,\"longitude\":-0.486594,\"altitude\":13.3,\"missionId\":\"Survey1 20200724-154325\",\"recordNumber\":1,\"accuracy\":40,\"sourceAddress\":\"68:7F:74:B0:14:98\",\"destinationAddress\":\"68:7F:74:B0:14:22\",\"bssid\":\"68:7F:74:B0:14:98\",\"beaconInterval\":100,\"serviceSetType\":\"BSS\",\"ssid\":\"My Wi-Fi Network\",\"supportedRates\":\"1; 2; 5.5; 11; 18; 24; 36; 54\",\"extendedSupportedRates\":\"6; 9; 12; 48\",\"cipherSuites\":[\"TKIP\",\"CCMP\"],\"akmSuites\":[\"OPEN\"],\"encryptionType\":\"WPA_WPA2\",\"wps\":true,\"channel\":2,\"frequencyMhz\":2417,\"signalStrength\":-58.5,\"snr\":26.7,\"nodeType\":\"AP\",\"standard\":\"IEEE80211N\",\"passpoint\":true,\"bandwidth\":\"MHZ_160\"}}";

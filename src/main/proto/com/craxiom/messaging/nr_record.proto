@@ -71,4 +71,11 @@ message NrRecordData {
     // sentinel values, so every entry is a valid bandwidth. An absent or empty list means the
     // device did not report bandwidths, NOT that carrier aggregation was inactive.
     repeated int32 cellBandwidthsKhz = 62;
+
+    // True when this cell is known to be on a satellite rather than a tower, for example direct to
+    // cell service. It describes the cell, so it can be true for a cell the device only hears, unlike
+    // the field of the same name in the PhoneState message, which describes the device's connection.
+    // Only ever present as true. An absent field means that the producer does not know, NOT that the
+    // cell is on a tower.
+    google.protobuf.BoolValue nonTerrestrialNetwork = 63;
 }

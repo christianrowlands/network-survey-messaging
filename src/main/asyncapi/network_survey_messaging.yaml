@@ -881,6 +881,8 @@ components:
               $ref: '#/components/schemas/connectionStatus'
             cellBandwidthsKhz:
               $ref: '#/components/schemas/cellBandwidthsKhz'
+            nonTerrestrialNetwork:
+              $ref: '#/components/schemas/nonTerrestrialCell'
     nrRecordPayload:
       type: object
       required:
@@ -976,6 +978,8 @@ components:
               $ref: '#/components/schemas/connectionStatus'
             cellBandwidthsKhz:
               $ref: '#/components/schemas/cellBandwidthsKhz'
+            nonTerrestrialNetwork:
+              $ref: '#/components/schemas/nonTerrestrialCell'
     wifiBeaconRecordPayload:
       type: object
       required:
@@ -2376,6 +2380,17 @@ components:
 
         Reliability is asymmetric: two or more entries proves carrier aggregation was active, but zero or one entry does NOT prove it was inactive, because some devices report an empty array or only the primary cell's bandwidth while aggregating. An absent or empty array means the device did not report bandwidths and must not be interpreted as no carrier aggregation. Added in version 2.5.0.
       example: [20000, 10000]
+    nonTerrestrialCell:
+      type: boolean
+      description: >-
+        True when this cell is known to be on a satellite rather than a tower, for example direct to cell service from Starlink and a mobile operator. Such a cell uses ordinary LTE or NR, so nothing else in the record shows it. A satellite moves, so a consumer must not treat the cell as having a fixed place, for example when estimating tower locations.
+
+
+        This describes the cell, so it can be true for a cell that the device only hears. The PhoneState field of the same name describes the device's connection instead: use that one to tell whether the device had service through the satellite.
+
+
+        On Android it comes from the networks that Android marks as non-terrestrial (API 35+) and the satellite networks that the SIM's carrier lists on the device. The field is only ever present as true, and producers must not send an explicit false. An absent field means that the producer does not know, and MUST NOT be read as the cell being on a tower: older devices, and carriers that do not list the network, report nothing. Added in version 2.8.0.
+      example: true
     slot:
       type: integer
       description: >-

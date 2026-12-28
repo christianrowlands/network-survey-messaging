@@ -1,7 +1,7 @@
 asyncapi: 3.0.0
 info:
   title: Network Survey Messaging API
-  version: 2.7.0
+  version: 2.8.0
   description: >
     The Network Survey Messaging API defines a set of messages that can be used to describe wireless survey related events. The messages range from cellular surveys such as GSM, CDMA, UMTS, LTE, and NR, to simple RF energy detection events.
 
@@ -33,7 +33,6 @@ info:
     compressed binary format is needed. It also has the side effect of supporting sending these messages over gRPC if
 
     Remote Procedure Call support is of interest. Check out the [Network Survey Messaging Github README](https://github.com/christianrowlands/network-survey-messaging) for more details.
-
   license:
     name: Apache 2.0
     url: 'https://www.apache.org/licenses/LICENSE-2.0'
@@ -2229,7 +2228,7 @@ components:
       type: string
       description: >-
         The version number of the Network Survey Messaging API that this message is based off of.
-      example: 2.7.0
+      example: 2.8.0
     deviceSerialNumber:
       type: string
       description: >-

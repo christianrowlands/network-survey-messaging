@@ -1,6 +1,6 @@
 # Changelog
 
-## [2.8.0](https://github.com/christianrowlands/network-survey-messaging/releases/tag/v2.8.0) - Unreleased
+## [2.8.0](https://github.com/christianrowlands/network-survey-messaging/releases/tag/v2.8.0) - 2026-12-28
 * Adds the `nonTerrestrialNetwork` field to the LTE and NR record messages: true when the cell is known to be on a satellite rather than a tower, for example direct to cell service from Starlink and a mobile operator. Such a cell uses ordinary LTE or NR, so until now nothing in the record showed it. A satellite moves, so consumers that estimate tower locations should leave these records out. The field describes the cell, and can be true for a cell the device only hears. The existing PhoneState field of the same name still describes the device's connection. The field is only ever present as true, and an absent field means the producer does not know, never that the cell is on a tower. Producers must not send an explicit false.
 * Consumers built from an older version that parse JSON with a strict protobuf parser (Java `JsonFormat.parser()` without `ignoringUnknownFields()`, Go `protojson` without `DiscardUnknown`) reject an LTE or NR record that carries the new field until they update.
 
